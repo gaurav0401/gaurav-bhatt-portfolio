@@ -83,6 +83,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -92,6 +94,8 @@ body {
   line-height: 1.65;
   min-height: 100vh;
   overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
   position: relative;
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
@@ -1969,8 +1973,9 @@ code, pre {
     gap: 2.5rem;
   }
 
-  .hero-visual {
-    max-width: 100%;
+  .hero-content, .hero-visual {
+    width: 100%;
+    min-width: 0;
   }
 
   .bi-kpi-grid {
@@ -1999,25 +2004,56 @@ code, pre {
 }
 
 @media (max-width: 768px) {
-  /* General Spacing & Typography */
+  /* Global Layout & Padding */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
   .section {
-    padding: 4rem 0;
+    padding: 3.5rem 0;
+    width: 100%;
+    overflow: hidden;
   }
 
   .container {
-    padding: 0 1.25rem;
+    padding: 0 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section-badge {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 
   .section-title {
-    font-size: 1.85rem;
+    font-size: clamp(1.65rem, 6vw, 2.2rem);
+    word-break: break-word;
+    margin-bottom: 0.5rem;
   }
 
   .section-subtitle {
-    font-size: 0.95rem;
-    margin-bottom: 2.25rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 2rem;
+    word-break: break-word;
   }
 
   /* Mobile Navigation Drawer */
+  .navbar {
+    width: 100%;
+  }
+
+  .nav-container {
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -2030,8 +2066,8 @@ code, pre {
     border-bottom: 1px solid var(--border-color);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
     flex-direction: column;
-    padding: 1.25rem;
-    gap: 0.5rem;
+    padding: 1.25rem 1rem;
+    gap: 0.4rem;
     align-items: stretch;
   }
 
@@ -2043,7 +2079,7 @@ code, pre {
   @keyframes mobileNavSlide {
     from {
       opacity: 0;
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
     to {
       opacity: 1;
@@ -2052,9 +2088,11 @@ code, pre {
   }
 
   .nav-link {
-    padding: 0.65rem 0.85rem;
+    padding: 0.7rem 0.85rem;
     border-radius: var(--radius-sm);
     font-size: 0.95rem;
+    display: flex;
+    align-items: center;
   }
 
   .nav-link:hover {
@@ -2071,206 +2109,331 @@ code, pre {
 
   /* Hero Section */
   .hero-section {
-    padding-top: 5.8rem;
-    padding-bottom: 3rem;
+    padding-top: 5.25rem;
+    padding-bottom: 2.75rem;
+    width: 100%;
+  }
+
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .hero-content, .hero-visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    max-width: 100%;
+    line-height: 1.35;
+    margin-bottom: 1rem;
   }
 
   .hero-title {
-    font-size: clamp(2.1rem, 7vw, 2.75rem);
+    font-size: clamp(2rem, 7.5vw, 2.6rem);
     line-height: 1.2;
+    margin-bottom: 0.65rem;
+    word-break: break-word;
   }
 
   .hero-typing-wrapper {
-    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+    font-size: clamp(0.95rem, 3.8vw, 1.15rem);
     min-height: 2.6rem;
     flex-wrap: wrap;
     line-height: 1.4;
+    margin-bottom: 1.25rem;
   }
 
   .hero-description {
-    font-size: 0.95rem;
-    line-height: 1.65;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
   }
 
   .hero-meta-grid {
-    gap: 0.65rem;
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 0.55rem;
     margin-bottom: 1.5rem;
     padding-bottom: 1.25rem;
+    width: 100%;
   }
 
+  .meta-item {
+    font-size: 0.82rem;
+    width: 100%;
+  }
+
+  /* Stacked Full-Width CTA Buttons for Perfect Mobile Alignment */
   .hero-cta-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 2rem;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
   }
 
   .hero-cta-group .btn {
-    flex: 1 1 calc(50% - 0.6rem);
-    font-size: 0.88rem;
-    padding: 0.65rem 0.95rem;
+    width: 100%;
     justify-content: center;
+    text-align: center;
+    white-space: normal;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
   }
 
   .quick-stats-row {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    gap: 0.65rem;
+    width: 100%;
   }
 
   .stat-card {
     padding: 0.75rem 0.5rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .stat-number {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 
   .stat-label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
+  }
+
+  /* Code Terminal Card */
+  .glass-terminal {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .terminal-body {
-    padding: 1rem 0.85rem;
-    font-size: 0.75rem;
-    max-height: 300px;
+    padding: 0.85rem 0.75rem;
+    font-size: 0.72rem;
+    max-height: 280px;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .terminal-body pre {
+    white-space: pre;
+    max-width: 100%;
   }
 
   .pipeline-flow-pill {
     flex-wrap: wrap;
     gap: 0.35rem;
     justify-content: center;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    width: 100%;
   }
 
   /* Interactive Live BI Dashboard */
   .bi-dashboard-container {
-    padding: 1.15rem;
+    padding: 1rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .bi-toolbar {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
+    gap: 0.85rem;
     margin-bottom: 1.25rem;
+    width: 100%;
   }
 
   .bi-page-tabs {
     display: flex;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 0.35rem;
+    flex-direction: column;
     width: 100%;
-    padding: 0.25rem;
-  }
-
-  .bi-page-tabs::-webkit-scrollbar {
-    display: none;
+    gap: 0.4rem;
+    padding: 0.3rem;
   }
 
   .bi-tab {
-    white-space: nowrap;
-    font-size: 0.8rem;
-    padding: 0.5rem 0.75rem;
-    flex: 1 0 auto;
+    width: 100%;
     justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 0.6rem 0.75rem;
+    white-space: normal;
   }
 
   .bi-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
     width: 100%;
-    align-items: center;
   }
 
   .bi-filter-group {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     width: 100%;
+    font-size: 0.82rem;
   }
 
   .bi-filter-group select {
-    width: 100%;
-    font-size: 0.8rem;
+    width: 60%;
+    max-width: 220px;
+    font-size: 0.82rem;
     padding: 0.45rem 0.6rem;
   }
 
+  .bi-controls .btn-xs {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
   .bi-kpi-grid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
     margin-bottom: 1.25rem;
   }
 
   .kpi-card {
     padding: 0.95rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .kpi-value {
     font-size: 1.55rem;
   }
 
+  .kpi-formula {
+    word-break: break-all;
+  }
+
   .bi-charts-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 1.25rem;
+    width: 100%;
     margin-bottom: 1.25rem;
   }
 
   .bi-chart-card {
     padding: 1rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .chart-header {
+    display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    align-items: flex-start;
+    width: 100%;
   }
 
   .chart-wrapper {
-    height: 235px;
+    position: relative;
+    width: 100%;
+    height: 225px;
+    min-width: 0;
+  }
+
+  .chart-wrapper canvas {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   .bi-architecture-callout {
+    display: flex;
     flex-direction: column;
     gap: 0.5rem;
     font-size: 0.82rem;
-    padding: 0.9rem;
+    padding: 0.85rem;
+    width: 100%;
   }
 
   /* About Section */
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
   .main-bio {
-    padding: 1.35rem;
+    padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .bio-header {
-    gap: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
   }
 
   .avatar-box {
-    width: 58px;
-    height: 58px;
-    font-size: 1.45rem;
+    width: 54px;
+    height: 54px;
+    font-size: 1.35rem;
+    flex-shrink: 0;
   }
 
   .bio-name {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .bio-body p {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+  }
+
+  .bio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .bio-tags .tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .pillars-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
   }
 
   .pillar-card {
     padding: 1.15rem;
     gap: 0.85rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .pillar-icon {
-    width: 42px;
-    height: 42px;
-    font-size: 1.1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+    flex-shrink: 0;
   }
 
   .pillar-content h4 {
@@ -2282,76 +2445,123 @@ code, pre {
   }
 
   /* Skills Section */
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
   .skill-category {
     padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .category-header {
     gap: 0.75rem;
     margin-bottom: 1rem;
+    width: 100%;
   }
 
   .cat-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.1rem;
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    width: 100%;
   }
 
   .skill-chip {
-    font-size: 0.82rem;
-    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
   }
 
   /* Projects Section */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    width: 100%;
+  }
+
   .project-card {
-    padding: 1.35rem;
+    padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .project-title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
+    word-break: break-word;
   }
 
   .project-summary {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     margin-bottom: 1.25rem;
   }
 
   .highlight-item {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     gap: 0.55rem;
   }
 
-  .code-preview-tabs .tab-buttons {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    flex-wrap: nowrap;
+  .code-preview-tabs {
+    width: 100%;
+    min-width: 0;
   }
 
-  .code-preview-tabs .tab-buttons::-webkit-scrollbar {
-    display: none;
+  .code-preview-tabs .tab-buttons {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.35rem;
+    padding: 0.4rem;
   }
 
   .code-tab-btn {
-    white-space: nowrap;
+    width: 100%;
+    text-align: center;
+    border-radius: var(--radius-sm);
     font-size: 0.78rem;
-    padding: 0.45rem 0.75rem;
+    padding: 0.5rem;
   }
 
   .code-tab-content {
     padding: 0.85rem;
     font-size: 0.75rem;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-tab-content pre {
+    white-space: pre;
+    max-width: 100%;
   }
 
   .schema-visual-box {
+    display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 1rem 0;
+    padding: 0.85rem 0;
+    width: 100%;
+  }
+
+  .schema-dim, .schema-fact {
+    width: 100%;
+    text-align: center;
   }
 
   .schema-line {
     width: 2px;
-    height: 25px;
+    height: 20px;
+    margin: 0 auto;
   }
 
   .schema-line::after {
@@ -2361,18 +2571,48 @@ code, pre {
     transform: rotate(135deg);
   }
 
+  .ai-architecture-box {
+    width: 100%;
+    overflow: hidden;
+    padding: 1rem;
+  }
+
   .ai-flow {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0.65rem;
+    width: 100%;
+  }
+
+  .ai-node {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
   }
 
   .ai-flow > i {
     transform: rotate(90deg);
     margin: 0.2rem auto;
+    text-align: center;
+  }
+
+  .ai-branches {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .branch-pill {
+    width: 100%;
+    text-align: center;
+    display: block;
   }
 
   .project-footer-actions {
+    display: flex;
     flex-direction: column;
     width: 100%;
     gap: 0.65rem;
@@ -2381,33 +2621,47 @@ code, pre {
   .project-footer-actions .btn {
     width: 100%;
     justify-content: center;
+    text-align: center;
   }
 
-  /* Experience / Timeline */
+  /* Experience Section - Perfectly Aligned Flush Card */
   .timeline {
-    padding-left: 1.75rem;
+    padding-left: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   .timeline::before {
-    left: 10px;
+    display: none !important;
+  }
+
+  .timeline-item {
+    width: 100%;
+    margin-bottom: 1.5rem;
   }
 
   .timeline-marker {
-    left: -1.75rem;
-    width: 26px;
-    height: 26px;
-    font-size: 0.75rem;
-    top: 1.25rem;
+    position: static;
+    display: inline-flex;
+    margin-bottom: 0.75rem;
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+    box-shadow: none;
   }
 
   .timeline-content {
     padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .exp-header {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
+    width: 100%;
   }
 
   .exp-role {
@@ -2422,14 +2676,34 @@ code, pre {
     align-items: flex-start;
   }
 
+  .exp-bullets {
+    padding-left: 0;
+    list-style: none;
+    width: 100%;
+  }
+
   .exp-bullets li {
     font-size: 0.88rem;
     gap: 0.55rem;
   }
 
   /* Education & Certifications */
+  .edu-cert-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .edu-column, .cert-column {
+    width: 100%;
+    min-width: 0;
+  }
+
   .edu-card, .cert-card {
     padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .edu-degree, .cert-name {
@@ -2437,13 +2711,16 @@ code, pre {
   }
 
   .cert-icon-wrapper {
-    width: 42px;
-    height: 42px;
-    font-size: 1.15rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
   }
 
   .strengths-wrapper {
     padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .strength-item {
@@ -2451,50 +2728,83 @@ code, pre {
   }
 
   /* Contact Section */
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .contact-info-col, .contact-form-col {
+    width: 100%;
+    min-width: 0;
+  }
+
   .contact-card {
-    padding: 0.95rem 1.15rem;
-    gap: 0.9rem;
+    padding: 0.95rem 1rem;
+    gap: 0.85rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .contact-icon {
-    width: 42px;
-    height: 42px;
-    font-size: 1.1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+    flex-shrink: 0;
   }
 
   .contact-val {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
+    word-break: break-all;
+    overflow-wrap: anywhere;
   }
 
   .contact-form-col {
-    padding: 1.35rem;
+    padding: 1.25rem;
+    width: 100%;
+    min-width: 0;
   }
 
   .form-title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
+  }
+
+  /* Set inputs to 16px to prevent iOS Safari auto-zoom misalignment */
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+    width: 100%;
   }
 
   /* Footer */
   .footer {
-    padding: 3rem 0 1.5rem;
+    padding: 2.75rem 0 1.5rem;
+    width: 100%;
   }
 
   .footer-container {
+    display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.5rem;
     align-items: flex-start;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
+    width: 100%;
   }
 
   .footer-links {
+    display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.65rem;
+    width: 100%;
   }
 
   .bottom-row {
+    display: flex;
     flex-direction: column;
     gap: 1rem;
     align-items: flex-start;
+    width: 100%;
   }
 
   /* Toast Notification on Mobile */
@@ -2509,76 +2819,3 @@ code, pre {
   }
 }
 
-@media (max-width: 480px) {
-  .section {
-    padding: 3rem 0;
-  }
-
-  .section-title {
-    font-size: 1.6rem;
-  }
-
-  .hero-title {
-    font-size: 1.95rem;
-  }
-
-  .hero-cta-group .btn {
-    flex: 1 1 100%;
-    width: 100%;
-  }
-
-  .quick-stats-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-
-  .stat-card {
-    padding: 0.65rem 0.35rem;
-  }
-
-  .stat-number {
-    font-size: 1.2rem;
-  }
-
-  .stat-label {
-    font-size: 0.7rem;
-  }
-
-  .bi-controls {
-    grid-template-columns: 1fr;
-  }
-
-  .bi-controls .btn-xs {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .bi-page-tabs .bi-tab {
-    font-size: 0.75rem;
-    padding: 0.45rem 0.55rem;
-  }
-
-  .chart-wrapper {
-    height: 210px;
-  }
-
-  .bio-header {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .contact-card {
-    padding: 0.8rem 0.9rem;
-    gap: 0.75rem;
-  }
-
-  .contact-val {
-    font-size: 0.8rem;
-  }
-
-  .cert-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
