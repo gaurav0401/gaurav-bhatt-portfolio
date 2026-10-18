@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Bhatt - Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --heading: #000000;
+      --muted: #4a5568;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 15.5px;
+      background: #f1f5f9;
+      padding: 2rem 1rem;
+    }
+    .print-bar {
+      max-width: 820px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      font-family: 'Inter', sans-serif;
+    }
+    .print-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .print-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .print-btn:hover {
+      background: #0369a1;
+    }
+    .resume-page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 3rem 3.5rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+      border-radius: 4px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      color: var(--heading);
+    }
+    .contact-info {
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .contact-info a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .separator {
+      color: var(--line);
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid #111;
+      padding-bottom: 0.2rem;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--heading);
+    }
+    p, li {
+      text-align: justify;
+    }
+    .skills-block p {
+      margin-bottom: 0.35rem;
+    }
+    .skills-block strong {
+      color: #000;
+    }
+    .job-header, .proj-header, .edu-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-top: 0.5rem;
+    }
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    ul {
+      margin-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    li {
+      margin-bottom: 0.25rem;
+    }
+    .proj-title {
+      font-weight: 700;
+    }
+    .proj-tech {
+      font-style: italic;
+      font-weight: normal;
+      color: var(--muted);
+      margin-left: 0.3rem;
+    }
+
+    @media print {
+      body {
+        background: transparent;
+        padding: 0;
+      }
+      .print-bar {
+        display: none !important;
+      }
+      .resume-page {
+        box-shadow: none;
+        padding: 0.5in 0.6in;
+        max-width: 100%;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Interactive Portfolio</a>
+    <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
+  </div>
+
+  <div class="resume-page">
+    <header class="header">
+      <h1 class="name">Gaurav Bhatt</h1>
+      <div class="contact-info">
+        <span>+91-7017501776</span>
+        <span class="separator">|</span>
+        <a href="mailto:gauravbhatt0401@gmail.com">gauravbhatt0401@gmail.com</a>
+        <span class="separator">|</span>
+        <a href="https://linkedin.com/in/gaurav-bhatt21" target="_blank">linkedin.com/in/gaurav-bhatt21</a>
+        <span class="separator">|</span>
+        <span>Dehradun, Uttarakhand</span>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">Professional Summary</h2>
+      <p>
+        Results-driven Computer Science graduate and UGC NET qualified candidate with strong expertise in SQL, Power BI, and end-to-end Data Warehouse design. Proficient in ETL pipeline development, Star Schema modeling, and DAX-based KPI reporting. Currently an AI Intern building AI-assisted software and managing database backends. Proven ability to transform raw datasets into actionable business insights through scalable data architecture. Seeking an entry-level Data Analyst or Business Intelligence role to contribute to data-driven decision-making.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-block">
+        <p><strong>Data Analytics &amp; BI:</strong> SQL, Power BI, DAX, Data Warehousing, ETL Pipelines, Data Modeling, Star Schema, KPI Analysis, Customer Segmentation</p>
+        <p><strong>Databases &amp; Languages:</strong> MySQL, Microsoft SQL Server, T-SQL, Database Management, Python, C, C++</p>
+        <p><strong>AI &amp; Backend:</strong> AI-Assisted Software Development, Prompt Engineering, LLMs, Backend Services, REST APIs</p>
+        <p><strong>Libraries &amp; Frameworks:</strong> Pandas, NumPy, OpenCV, Django</p>
+        <p><strong>Tools &amp; Platforms:</strong> Git, GitHub, Docker, VS Code, Anaconda</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="job-header">
+        <span>AI Intern</span>
+        <span>Jul 2026 – Present</span>
+      </div>
+      <div class="sub-header">
+        <span>Radial International Mining Services Pvt. Ltd.</span>
+        <span>Dehradun, India</span>
+      </div>
+      <ul>
+        <li>Develop company software applications using AI-assisted development workflows, accelerating prototyping, coding, and feature delivery.</li>
+        <li>Manage and maintain backend services for company software, including database setup, administration, and day-to-day operations.</li>
+        <li>Design relational database schemas and write optimized SQL queries to support application features and data retrieval.</li>
+        <li>Troubleshoot backend and database issues, ensuring reliable data flow and stable performance across software systems.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Projects</h2>
+      <div>
+        <div style="margin-top: 0.4rem; margin-bottom: 0.2rem;">
+          <span class="proj-title">SQL-Driven Sales Data Warehouse &amp; BI Analytics Solution</span>
+          <span class="proj-tech">| SQL Server, T-SQL, Power BI, DAX</span>
+        </div>
+        <ul>
+          <li>Architected a multi-layered Data Warehouse (Bronze, Silver, Gold — Medallion Architecture) using Microsoft SQL Server for scalable analytics processing.</li>
+          <li>Designed Star Schema with fact and dimension tables covering sales transactions, customer profiles, and product hierarchies enabling complex analytical queries.</li>
+          <li>Developed T-SQL ETL pipelines performing data cleaning, type casting, aggregation, and surrogate key generation to ensure data quality and referential integrity.</li>
+          <li>Built 3-page interactive Power BI dashboards (Executive Overview, Customer Analytics, Product Analytics) enabling self-service BI for non-technical stakeholders.</li>
+          <li>Implemented advanced DAX measures: Average Order Value (AOV), Top-N product/customer ranking, and revenue contribution percentage — reducing ad-hoc query time significantly.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 0.6rem;">
+        <div style="margin-top: 0.4rem; margin-bottom: 0.2rem;">
+          <span class="proj-title">Multi-Task Facial Attribute Recognition System</span>
+          <span class="proj-tech">| Python, TensorFlow, OpenCV, EfficientNetB3</span>
+        </div>
+        <ul>
+          <li>Developed a deep learning model using EfficientNetB3 + CBAM attention mechanism for simultaneous age, gender, and ethnicity prediction on the UTKFace dataset.</li>
+          <li>Implemented real-time inference pipeline using Flask and parallel processing, achieving low-latency predictions with Grad-CAM visualizations for model explainability.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-header">
+        <span>Master of Science in Computer Science</span>
+        <span>2024 – 2026</span>
+      </div>
+      <div class="sub-header">
+        <span>Doon University, Dehradun, Uttarakhand</span>
+        <span>CGPA: 8.58 / 10.0</span>
+      </div>
+      <p style="font-size: 0.92rem; margin-bottom: 0.5rem;"><strong>Relevant Coursework:</strong> Data Mining, Machine Learning, Algorithm Design</p>
+
+      <div class="edu-header">
+        <span>Bachelor of Science (Honours) in Computer Science</span>
+        <span>2021 – 2024</span>
+      </div>
+      <div class="sub-header">
+        <span>Doon University, Dehradun, Uttarakhand</span>
+        <span>CGPA: 8.27 / 10.0</span>
+      </div>
+      <p style="font-size: 0.92rem;"><strong>Relevant Coursework:</strong> Data Structures, Database Management Systems, Operating Systems, Software Engineering</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Certifications &amp; Key Strengths</h2>
+      <div class="skills-block" style="margin-top: 0.35rem;">
+        <p><strong>Qualification:</strong> UGC NET Qualified (PhD Admission Only) | University Grants Commission</p>
+        <p><strong>Certification:</strong> Oracle Cloud Infrastructure (OCI) 2024 — Data Foundations Associate | Oracle, 2024</p>
+        <p><strong>Analytical Thinking:</strong> Translates business requirements into data models, SQL queries, and actionable visual reports for stakeholders.</p>
+        <p><strong>Problem Solving:</strong> Identifies data quality issues in ETL workflows and applies systematic cleansing and validation techniques.</p>
+        <p><strong>Communication:</strong> Presents complex data insights to both technical and non-technical audiences through dashboards and structured documentation.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

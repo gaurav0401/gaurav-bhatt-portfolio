@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Bhatt | Data Analyst & BI Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Gaurav Bhatt - Data Analyst, BI Developer, and AI Intern specializing in SQL, Power BI, Medallion Data Warehousing, ETL Pipelines, and AI/ML Solutions." />
+  <meta name="keywords" content="Gaurav Bhatt, Data Analyst, Business Intelligence, Power BI, SQL Server, Medallion Architecture, ETL, Machine Learning, Portfolio" />
+  <meta name="author" content="Gaurav Bhatt" />
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Gaurav Bhatt | Data Analyst & BI Specialist" />
+  <meta property="og:description" content="Explore interactive dashboards, Medallion data warehouse architectures, and AI/ML projects by Gaurav Bhatt." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Chart.js for Live Interactive BI Dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Glow Accents -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+  <div class="glow-bg glow-3"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>GB<span class="logo-accent">.Data</span><span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#bi-dashboard" class="nav-link highlight-nav"><i class="fa-solid fa-chart-column"></i> Live BI Demo</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="resume.html" target="_blank" class="nav-link"><i class="fa-solid fa-file-lines"></i> Resume</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+          <i class="fa-solid fa-moon theme-moon"></i>
+          <i class="fa-solid fa-sun theme-sun"></i>
+        </button>
+        <a href="#contact" class="btn btn-outline btn-sm hire-btn">Hire Me</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="pulsing-dot"></span>
+          <span>Open to Opportunities · Data Analyst & BI Specialist</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm <span class="gradient-text">Gaurav Bhatt</span>
+        </h1>
+
+        <div class="hero-typing-wrapper">
+          <span class="typing-prefix">I specialize in </span>
+          <span class="typing-text" id="typingText"></span>
+          <span class="cursor">&nbsp;</span>
+        </div>
+
+        <p class="hero-description">
+          Computer Science postgraduate & <strong>UGC NET Qualified</strong> specialist with proven expertise in <strong>SQL, Power BI, Medallion Data Warehousing</strong>, and DAX modeling. Currently working as an <strong>AI Intern</strong>, building production AI-assisted software and managing optimized database backends.
+        </p>
+
+        <div class="hero-meta-grid">
+          <div class="meta-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Dehradun, Uttarakhand, India</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>M.Sc. Computer Science (8.58 CGPA)</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-award"></i>
+            <span>UGC NET & OCI Certified</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#bi-dashboard" class="btn btn-primary">
+            <i class="fa-solid fa-chart-line"></i> Explore Interactive BI Demo
+          </a>
+          <a href="resume.html" target="_blank" class="btn btn-secondary">
+            <i class="fa-solid fa-file-invoice"></i> View / Print Resume
+          </a>
+          <a href="#projects" class="btn btn-outline">
+            <i class="fa-solid fa-folder-open"></i> Projects
+          </a>
+          <a href="https://www.linkedin.com/in/gaurav-bhatt21" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <button class="btn btn-outline" id="copyEmailHeroBtn" onclick="copyContact('gauravbhatt0401@gmail.com', 'Email copied!')">
+            <i class="fa-solid fa-envelope"></i> Copy Email
+          </button>
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="quick-stats-row">
+          <div class="stat-card">
+            <span class="stat-number">8.58<small>/10</small></span>
+            <span class="stat-label">M.Sc. CGPA</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">3-Tier</span>
+            <span class="stat-label">Medallion DW Built</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">NET</span>
+            <span class="stat-label">UGC Qualified</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Data-Driven Focus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Modern Data Architecture Card -->
+      <div class="hero-visual">
+        <div class="glass-terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">gaurav_dw_pipeline.sql</span>
+            <span class="terminal-badge">Production T-SQL</span>
+          </div>
+          <div class="terminal-body">
+            <pre><code><span class="c-comment">-- Medallion Gold Layer: Executive Sales Fact Aggregation</span>
+<span class="c-keyword">WITH</span> SalesGold <span class="c-keyword">AS</span> (
+    <span class="c-keyword">SELECT</span> 
+        d.FiscalYear,
+        p.ProductCategory,
+        <span class="c-func">COUNT</span>(<span class="c-keyword">DISTINCT</span> s.TransactionID) <span class="c-keyword">AS</span> TotalOrders,
+        <span class="c-func">SUM</span>(s.NetRevenue)                <span class="c-keyword">AS</span> TotalSales,
+        <span class="c-func">SUM</span>(s.NetRevenue) / 
+          <span class="c-func">NULLIF</span>(<span class="c-func">COUNT</span>(s.TransactionID),0) <span class="c-keyword">AS</span> AOV
+    <span class="c-keyword">FROM</span> dbo.FactSales s
+    <span class="c-keyword">INNER JOIN</span> dbo.DimDate d 
+        <span class="c-keyword">ON</span> s.DateKey = d.DateKey
+    <span class="c-keyword">INNER JOIN</span> dbo.DimProduct p 
+        <span class="c-keyword">ON</span> s.ProductKey = p.ProductKey
+    <span class="c-keyword">GROUP BY</span> d.FiscalYear, p.ProductCategory
+)
+<span class="c-keyword">SELECT</span> *, 
+    <span class="c-func">DENSE_RANK</span>() <span class="c-keyword">OVER</span> (
+        <span class="c-keyword">PARTITION BY</span> FiscalYear 
+        <span class="c-keyword">ORDER BY</span> TotalSales <span class="c-keyword">DESC</span>
+    ) <span class="c-keyword">AS</span> CategoryRank
+<span class="c-keyword">FROM</span> SalesGold;</code></pre>
+          </div>
+          <div class="terminal-footer">
+            <div class="pipeline-flow-pill">
+              <span class="flow-step">Bronze (Raw)</span>
+              <i class="fa-solid fa-arrow-right"></i>
+              <span class="flow-step">Silver (Cleansed)</span>
+              <i class="fa-solid fa-arrow-right"></i>
+              <span class="flow-step gold">Gold (Analytics)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Signature Feature: Interactive Live BI Showcase -->
+  <section class="section bi-section" id="bi-dashboard">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-bolt"></i> Interactive Showcase</div>
+      <h2 class="section-title">Live Interactive BI Analytics Dashboard</h2>
+      <p class="section-subtitle">
+        Experience a working simulation of the 3-page interactive Power BI reporting suite I architected. Test dynamic filters, live DAX measure calculations (AOV, Top Categories, Revenue Share), and view switches below.
+      </p>
+
+      <div class="bi-dashboard-container glass-card">
+        <!-- Dashboard Top Bar / Navigation -->
+        <div class="bi-toolbar">
+          <div class="bi-page-tabs">
+            <button class="bi-tab active" data-page="executive" onclick="switchBIPage('executive')">
+              <i class="fa-solid fa-chart-pie"></i> Executive Overview
+            </button>
+            <button class="bi-tab" data-page="customer" onclick="switchBIPage('customer')">
+              <i class="fa-solid fa-users"></i> Customer Analytics
+            </button>
+            <button class="bi-tab" data-page="product" onclick="switchBIPage('product')">
+              <i class="fa-solid fa-box-open"></i> Product Analytics
+            </button>
+          </div>
+
+          <div class="bi-controls">
+            <div class="bi-filter-group">
+              <label for="biPeriodFilter"><i class="fa-solid fa-calendar"></i> Period:</label>
+              <select id="biPeriodFilter" onchange="updateBIDashboard()">
+                <option value="ytd">Current Year (2026)</option>
+                <option value="q3">Q3 2026</option>
+                <option value="q2">Q2 2026</option>
+                <option value="q1">Q1 2026</option>
+              </select>
+            </div>
+            <div class="bi-filter-group">
+              <label for="biRegionFilter"><i class="fa-solid fa-globe"></i> Region:</label>
+              <select id="biRegionFilter" onchange="updateBIDashboard()">
+                <option value="all">All Regions</option>
+                <option value="north">North Region</option>
+                <option value="south">South Region</option>
+                <option value="west">West Region</option>
+                <option value="east">East Region</option>
+              </select>
+            </div>
+            <button class="btn btn-outline btn-xs" onclick="resetBIFilters()" title="Reset Filters">
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic KPI Cards (Simulated DAX Measures) -->
+        <div class="bi-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Revenue</span>
+              <span class="kpi-icon revenue"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiRevenue">₹14.82 M</div>
+            <div class="kpi-trend positive" id="kpiRevenueTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i> +18.4% vs prev period
+            </div>
+            <span class="kpi-formula">DAX: <code>SUM(FactSales[NetRevenue])</code></span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average Order Value (AOV)</span>
+              <span class="kpi-icon aov"><i class="fa-solid fa-receipt"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiAOV">₹4,285</div>
+            <div class="kpi-trend positive" id="kpiAovTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i> +6.2% margin expansion
+            </div>
+            <span class="kpi-formula">DAX: <code>[Total Revenue] / [Total Transactions]</code></span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Active Transacting Customers</span>
+              <span class="kpi-icon customers"><i class="fa-solid fa-user-check"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiCustomers">3,458</div>
+            <div class="kpi-trend positive" id="kpiCustTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i> +12.1% net retention
+            </div>
+            <span class="kpi-formula">DAX: <code>DISTINCTCOUNT(FactSales[CustomerKey])</code></span>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Units Shipped & Fulfilled</span>
+              <span class="kpi-icon units"><i class="fa-solid fa-truck-ramp-box"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiUnits">28,940</div>
+            <div class="kpi-trend neutral" id="kpiUnitsTrend">
+              <i class="fa-solid fa-check-circle"></i> 99.2% on-time delivery
+            </div>
+            <span class="kpi-formula">DAX: <code>SUM(FactSales[OrderQuantity])</code></span>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Chart Section -->
+        <div class="bi-charts-grid">
+          <div class="bi-chart-card wide">
+            <div class="chart-header">
+              <div>
+                <h4 class="chart-title" id="mainChartTitle">Monthly Revenue Trajectory & Target Forecast</h4>
+                <p class="chart-subtitle">Aggregated via Gold Layer dimensional model with rolling 30-day forecast</p>
+              </div>
+              <span class="chart-tag">Star Schema FactSales</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="biTrendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bi-chart-card narrow">
+            <div class="chart-header">
+              <div>
+                <h4 class="chart-title" id="secondaryChartTitle">Revenue Contribution by Category</h4>
+                <p class="chart-subtitle">Top product hierarchies ranking</p>
+              </div>
+              <span class="chart-tag">DAX % Share</span>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="biCategoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Architecture Callout -->
+        <div class="bi-architecture-callout">
+          <div class="callout-icon">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <div class="callout-text">
+            <strong>Architecture Note:</strong> This visual dashboard represents the Gold layer of the <strong>Medallion Data Warehouse</strong>. Raw transactional records undergo automated T-SQL ETL pipelines (Bronze &rarr; Silver) for deduplication, null-handling, and surrogate key assignment before populating Star Schema dimension and fact tables.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Gaurav Bhatt -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-user"></i> Professional Profile</div>
+      <h2 class="section-title">About Gaurav Bhatt</h2>
+      <p class="section-subtitle">Bridging data engineering, business intelligence, and AI-assisted software systems.</p>
+
+      <div class="about-grid">
+        <div class="about-card main-bio glass-card">
+          <div class="bio-header">
+            <div class="avatar-box">
+              <span class="avatar-initials">GB</span>
+            </div>
+            <div>
+              <h3 class="bio-name">Gaurav Bhatt</h3>
+              <p class="bio-role">AI Intern &amp; Aspiring Data Analyst / BI Engineer</p>
+              <p class="bio-location"><i class="fa-solid fa-location-dot"></i> Dehradun, Uttarakhand, India</p>
+            </div>
+          </div>
+
+          <div class="bio-body">
+            <p>
+              I am a results-oriented Computer Science post-graduate (M.Sc. Computer Science, <strong>8.58 CGPA</strong>) and <strong>UGC NET Qualified</strong> professional. My passion lies in unlocking strategic business value from raw, disparate data through robust data architectures and storytelling dashboards.
+            </p>
+            <p>
+              In my current role as an <strong>AI Intern at Radial International Mining Services Pvt. Ltd.</strong>, I architect backend systems, manage relational database environments, craft optimized SQL queries, and leverage AI-assisted development workflows to accelerate end-to-end delivery.
+            </p>
+            <p>
+              Whether it is designing a <strong>Medallion Architecture Data Warehouse</strong> with T-SQL ETL pipelines, building 3-page interactive Power BI dashboards with complex DAX calculations, or deploying deep learning models with attention mechanisms and Grad-CAM explainability, I bring rigorous technical execution and analytical discipline to every challenge.
+            </p>
+          </div>
+
+          <div class="bio-tags">
+            <span class="tag"><i class="fa-solid fa-check"></i> SQL &amp; T-SQL Expert</span>
+            <span class="tag"><i class="fa-solid fa-check"></i> Power BI &amp; DAX</span>
+            <span class="tag"><i class="fa-solid fa-check"></i> Medallion DW Architecture</span>
+            <span class="tag"><i class="fa-solid fa-check"></i> ETL Pipeline Engineering</span>
+            <span class="tag"><i class="fa-solid fa-check"></i> Python &amp; Data Science</span>
+            <span class="tag"><i class="fa-solid fa-check"></i> UGC NET Qualified</span>
+          </div>
+        </div>
+
+        <!-- Key Value Pillars -->
+        <div class="pillars-col">
+          <div class="pillar-card glass-card">
+            <div class="pillar-icon"><i class="fa-solid fa-cubes"></i></div>
+            <div class="pillar-content">
+              <h4>Scalable Data Modeling</h4>
+              <p>Designing Star Schemas, dimension &amp; fact tables, and surrogate key strategies ensuring high query performance and referential integrity.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card glass-card">
+            <div class="pillar-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="pillar-content">
+              <h4>Self-Service Business Intelligence</h4>
+              <p>Translating ambiguous business needs into executive KPIs, Top-N customer rankings, and interactive drill-through Power BI reports.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card glass-card">
+            <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="pillar-content">
+              <h4>AI-Assisted &amp; Modern Backend</h4>
+              <p>Leveraging LLMs, prompt engineering, Python, REST APIs, and Docker to construct high-throughput backend services and analytics pipelines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Matrix -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-code"></i> Technical Stack</div>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <p class="section-subtitle">A comprehensive toolkit spanning data warehousing, BI modeling, backend services, and AI systems.</p>
+
+      <div class="skills-grid">
+        <!-- Category 1: Data Analytics & BI -->
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <div class="cat-icon"><i class="fa-solid fa-chart-simple"></i></div>
+            <div>
+              <h3>Data Analytics &amp; BI</h3>
+              <p>Core Specialization</p>
+            </div>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip primary"><i class="fa-solid fa-database"></i> SQL (Expert)</span>
+            <span class="skill-chip primary"><i class="fa-solid fa-chart-bar"></i> Power BI</span>
+            <span class="skill-chip primary"><i class="fa-solid fa-calculator"></i> DAX Modeling</span>
+            <span class="skill-chip"><i class="fa-solid fa-layer-group"></i> Data Warehousing</span>
+            <span class="skill-chip"><i class="fa-solid fa-arrows-split-up-and-left"></i> ETL Pipelines</span>
+            <span class="skill-chip"><i class="fa-solid fa-star"></i> Star Schema</span>
+            <span class="skill-chip"><i class="fa-solid fa-sitemap"></i> Dimensional Modeling</span>
+            <span class="skill-chip"><i class="fa-solid fa-bullseye"></i> KPI Analysis</span>
+            <span class="skill-chip"><i class="fa-solid fa-users-gear"></i> Customer Segmentation</span>
+            <span class="skill-chip"><i class="fa-solid fa-cubes-stacked"></i> Medallion Architecture</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Databases & Languages -->
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <div class="cat-icon"><i class="fa-solid fa-server"></i></div>
+            <div>
+              <h3>Databases &amp; Languages</h3>
+              <p>Relational Engines &amp; Code</p>
+            </div>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip primary"><i class="fa-solid fa-database"></i> Microsoft SQL Server</span>
+            <span class="skill-chip primary"><i class="fa-solid fa-code"></i> T-SQL (Stored Procs, CTEs)</span>
+            <span class="skill-chip"><i class="fa-solid fa-database"></i> MySQL</span>
+            <span class="skill-chip primary"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="skill-chip"><i class="fa-solid fa-c"></i> C / C++</span>
+            <span class="skill-chip"><i class="fa-solid fa-table"></i> Schema Optimization</span>
+            <span class="skill-chip"><i class="fa-solid fa-magnifying-glass-chart"></i> Query Indexing &amp; Tuning</span>
+          </div>
+        </div>
+
+        <!-- Category 3: AI & Backend -->
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <div class="cat-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div>
+              <h3>AI &amp; Backend Engineering</h3>
+              <p>Modern Intelligent Workflows</p>
+            </div>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip primary"><i class="fa-solid fa-robot"></i> AI-Assisted Development</span>
+            <span class="skill-chip"><i class="fa-solid fa-terminal"></i> Prompt Engineering</span>
+            <span class="skill-chip"><i class="fa-solid fa-network-wired"></i> LLMs &amp; Embeddings</span>
+            <span class="skill-chip"><i class="fa-solid fa-gears"></i> Backend Services</span>
+            <span class="skill-chip"><i class="fa-solid fa-cloud"></i> REST APIs</span>
+            <span class="skill-chip"><i class="fa-solid fa-brain"></i> Deep Learning</span>
+            <span class="skill-chip"><i class="fa-solid fa-eye"></i> Grad-CAM Visualizations</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Libraries, Frameworks & Tools -->
+        <div class="skill-category glass-card">
+          <div class="category-header">
+            <div class="cat-icon"><i class="fa-solid fa-toolbox"></i></div>
+            <div>
+              <h3>Libraries, Frameworks &amp; Tools</h3>
+              <p>Ecosystem &amp; DevOps</p>
+            </div>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip"><i class="fa-solid fa-table-cells"></i> Pandas</span>
+            <span class="skill-chip"><i class="fa-solid fa-shapes"></i> NumPy</span>
+            <span class="skill-chip"><i class="fa-solid fa-camera"></i> OpenCV</span>
+            <span class="skill-chip"><i class="fa-brands fa-python"></i> Django</span>
+            <span class="skill-chip"><i class="fa-solid fa-flask"></i> Flask</span>
+            <span class="skill-chip"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</span>
+            <span class="skill-chip"><i class="fa-brands fa-docker"></i> Docker</span>
+            <span class="skill-chip"><i class="fa-solid fa-laptop-code"></i> VS Code</span>
+            <span class="skill-chip"><i class="fa-solid fa-circle-nodes"></i> Anaconda</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Deep Dive -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-briefcase"></i> Real-World Impact</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">Architected data systems demonstrating end-to-end engineering, analytical rigor, and machine intelligence.</p>
+
+      <div class="projects-list">
+        <!-- Project 1: SQL-Driven Sales Data Warehouse & BI Analytics Solution -->
+        <article class="project-card glass-card">
+          <div class="project-grid">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <span class="badge badge-accent">Flagship BI Architecture</span>
+                <span class="badge">Microsoft SQL Server</span>
+                <span class="badge">Power BI</span>
+                <span class="badge">T-SQL</span>
+                <span class="badge">DAX</span>
+              </div>
+
+              <h3 class="project-title">SQL-Driven Sales Data Warehouse &amp; BI Analytics Solution</h3>
+              <p class="project-summary">
+                Designed and architected an end-to-end Enterprise Data Warehouse leveraging the <strong>Medallion Architecture (Bronze, Silver, Gold)</strong> in Microsoft SQL Server, complete with automated T-SQL ETL pipelines and a 3-page interactive Power BI executive reporting suite.
+              </p>
+
+              <div class="project-highlights">
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Medallion Architecture Implementation:</strong> Structured multi-tier data storage into Bronze (raw staging), Silver (cleansed, standardized, type-cast, deduplicated), and Gold (production-ready analytical aggregates).
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Star Schema Dimensional Modeling:</strong> Designed optimized Fact tables (sales transactions) and Dimension tables (customer demographics, product hierarchies, geography, date master) ensuring referential integrity and fast analytical queries.
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Robust T-SQL ETL Pipelines:</strong> Engineered stored procedures and scripts executing data validation, surrogate key generation, error logging, and incremental load handling.
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>3-Page Interactive Power BI Suite:</strong> Built Executive Overview, Customer Analytics, and Product Analytics dashboards equipped with dynamic cross-filtering and drill-down paths for self-service business intelligence.
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Advanced DAX Measures:</strong> Implemented Average Order Value (AOV), Top-N product/customer ranking, MoM revenue variance, and revenue contribution percentages, slashing ad-hoc query turnaround time.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Architecture Tabs -->
+              <div class="code-preview-tabs">
+                <div class="tab-buttons">
+                  <button class="code-tab-btn active" onclick="showCodeTab(event, 'code-tsql')">T-SQL Medallion ETL</button>
+                  <button class="code-tab-btn" onclick="showCodeTab(event, 'code-dax')">Advanced DAX Measures</button>
+                  <button class="code-tab-btn" onclick="showCodeTab(event, 'code-schema')">Star Schema Design</button>
+                </div>
+
+                <div id="code-tsql" class="code-tab-content active">
+                  <pre><code><span class="c-comment">-- Silver Layer Ingestion & Cleansing from Bronze Staging</span>
+<span class="c-keyword">INSERT INTO</span> dbo.Silver_SalesOrderHeader (
+    SalesOrderID, CustomerID, OrderDate, SubTotal, TaxAmt, TotalDue, IngestionTimestamp
+)
+<span class="c-keyword">SELECT</span> 
+    <span class="c-func">CAST</span>(SalesOrderID <span class="c-keyword">AS INT</span>),
+    <span class="c-func">CAST</span>(CustomerID <span class="c-keyword">AS INT</span>),
+    <span class="c-func">TRY_CONVERT</span>(<span class="c-keyword">DATE</span>, OrderDate, 101),
+    <span class="c-func">ISNULL</span>(SubTotal, 0.00),
+    <span class="c-func">ISNULL</span>(TaxAmt, 0.00),
+    <span class="c-func">ISNULL</span>(TotalDue, 0.00),
+    <span class="c-func">SYSUTCDATETIME</span>()
+<span class="c-keyword">FROM</span> dbo.Bronze_SalesOrderHeader
+<span class="c-keyword">WHERE</span> SalesOrderID <span class="c-keyword">IS NOT NULL</span>
+  <span class="c-keyword">AND</span> <span class="c-func">TRY_CONVERT</span>(<span class="c-keyword">DATE</span>, OrderDate, 101) <span class="c-keyword">IS NOT NULL</span>;</code></pre>
+                </div>
+
+                <div id="code-dax" class="code-tab-content">
+                  <pre><code><span class="c-comment">-- DAX Measure: Revenue Contribution % by Category</span>
+Category Revenue Contribution % = 
+<span class="c-keyword">VAR</span> CurrentCategorySales = [Total Net Revenue]
+<span class="c-keyword">VAR</span> AllCategorySales = 
+    <span class="c-func">CALCULATE</span>(
+        [Total Net Revenue], 
+        <span class="c-func">ALLSELECTED</span>('DimProduct'[CategoryName])
+    )
+<span class="c-keyword">RETURN</span>
+    <span class="c-func">DIVIDE</span>(CurrentCategorySales, AllCategorySales, 0)</code></pre>
+                </div>
+
+                <div id="code-schema" class="code-tab-content">
+                  <div class="schema-visual-box">
+                    <div class="schema-dim">DimCustomer<br><small>CustomerKey (PK), Demographics, Segment</small></div>
+                    <div class="schema-line"></div>
+                    <div class="schema-fact"><strong>FactSales</strong><br><small>DateKey, CustomerKey, ProductKey, Revenue, AOV</small></div>
+                    <div class="schema-line"></div>
+                    <div class="schema-dim">DimProduct<br><small>ProductKey (PK), Category, UnitCost</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-footer-actions">
+                <a href="#bi-dashboard" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> Test Interactive Dashboard</a>
+                <a href="https://www.linkedin.com/in/gaurav-bhatt21" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-linkedin"></i> Discuss on LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Multi-Task Facial Attribute Recognition System -->
+        <article class="project-card glass-card">
+          <div class="project-grid">
+            <div class="project-info">
+              <div class="project-tag-row">
+                <span class="badge badge-accent">Deep Learning &amp; AI</span>
+                <span class="badge">Python</span>
+                <span class="badge">TensorFlow</span>
+                <span class="badge">OpenCV</span>
+                <span class="badge">EfficientNetB3</span>
+                <span class="badge">Flask API</span>
+              </div>
+
+              <h3 class="project-title">Multi-Task Facial Attribute Recognition System</h3>
+              <p class="project-summary">
+                Developed an end-to-end deep learning framework featuring a convolutional backbone with attention mechanisms capable of simultaneously predicting age, gender, and ethnicity from unconstrained facial images with visual explainability.
+              </p>
+
+              <div class="project-highlights">
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>EfficientNetB3 + CBAM Attention:</strong> Integrated Convolutional Block Attention Module (CBAM) with transfer learning to dynamically focus on discriminative facial feature maps across the multi-task heads.
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Multi-Task Prediction on UTKFace:</strong> Formulated joint multi-objective loss functions combining Categorical Cross-Entropy (gender, ethnicity classification) and Mean Squared Error / MAE (continuous age regression).
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Low-Latency Real-Time Inference:</strong> Built a lightweight Flask REST microservice with parallel batch preprocessing and multi-threading for fast, responsive live webcam/image inference.
+                  </div>
+                </div>
+
+                <div class="highlight-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <div>
+                    <strong>Grad-CAM Model Explainability:</strong> Implemented Gradient-weighted Class Activation Mapping (Grad-CAM) heatmaps, enabling visual verification of neural activations behind each prediction.
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-architecture-box">
+                <div class="ai-flow">
+                  <div class="ai-node input-node"><i class="fa-solid fa-image"></i> Face Input</div>
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <div class="ai-node backbone"><i class="fa-solid fa-cubes"></i> EfficientNetB3 + CBAM</div>
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <div class="ai-branches">
+                    <span class="branch-pill">Head 1: Age (Regression)</span>
+                    <span class="branch-pill">Head 2: Gender (Binary)</span>
+                    <span class="branch-pill">Head 3: Ethnicity (Multi-Class)</span>
+                  </div>
+                  <i class="fa-solid fa-arrow-right"></i>
+                  <div class="ai-node explainable"><i class="fa-solid fa-eye"></i> Grad-CAM Heatmap</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience Timeline -->
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-briefcase"></i> Professional History</div>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">Real-world engineering and data management delivering tangible enterprise software outcomes.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="timeline-content glass-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-role">AI Intern</h3>
+                <h4 class="exp-company"><i class="fa-solid fa-building"></i> Radial International Mining Services Pvt. Ltd.</h4>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-date badge badge-current">Jul 2026 – Present</span>
+                <span class="exp-loc"><i class="fa-solid fa-location-dot"></i> On-site / Hybrid</span>
+              </div>
+            </div>
+
+            <p class="exp-summary">
+              Core contributor to developing intelligent company software applications, managing database backends, and engineering reliable data flow.
+            </p>
+
+            <ul class="exp-bullets">
+              <li>
+                <i class="fa-solid fa-angle-right"></i>
+                <span>Develop company software applications using <strong>AI-assisted development workflows</strong>, accelerating prototyping, coding, and feature delivery cycles.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-angle-right"></i>
+                <span>Manage and maintain <strong>backend services</strong> for company software, including database setup, administration, and day-to-day operations.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-angle-right"></i>
+                <span>Design <strong>relational database schemas</strong> and write optimized SQL queries to support application features and data retrieval.</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-angle-right"></i>
+                <span>Troubleshoot backend and database issues, ensuring <strong>reliable data flow</strong> and stable performance across software systems.</span>
+              </li>
+            </ul>
+
+            <div class="exp-tech-tags">
+              <span class="tag">AI Workflows</span>
+              <span class="tag">SQL Query Optimization</span>
+              <span class="tag">Database Administration</span>
+              <span class="tag">Schema Design</span>
+              <span class="tag">Backend Services</span>
+              <span class="tag">Data Reliability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Certifications -->
+  <section class="section edu-cert-section" id="education">
+    <div class="container">
+      <div class="edu-cert-grid">
+        <!-- Education Column -->
+        <div class="edu-column">
+          <div class="section-badge"><i class="fa-solid fa-graduation-cap"></i> Academic Credentials</div>
+          <h2 class="section-title">Education</h2>
+
+          <div class="edu-card glass-card">
+            <div class="edu-period">2024 – 2026</div>
+            <h3 class="edu-degree">Master of Science (M.Sc.) in Computer Science</h3>
+            <h4 class="edu-inst"><i class="fa-solid fa-university"></i> Doon University, Dehradun, Uttarakhand</h4>
+            <div class="edu-cgpa-pill">
+              <i class="fa-solid fa-award"></i> CGPA: <strong>8.58 / 10.0</strong>
+            </div>
+            <p class="edu-coursework">
+              <strong>Relevant Coursework:</strong> Data Mining, Machine Learning, Algorithm Design, Advanced Data Structures, Database Systems.
+            </p>
+          </div>
+
+          <div class="edu-card glass-card">
+            <div class="edu-period">2021 – 2024</div>
+            <h3 class="edu-degree">Bachelor of Science (B.Sc. Honours) in Computer Science</h3>
+            <h4 class="edu-inst"><i class="fa-solid fa-university"></i> Doon University, Dehradun, Uttarakhand</h4>
+            <div class="edu-cgpa-pill">
+              <i class="fa-solid fa-award"></i> CGPA: <strong>8.27 / 10.0</strong>
+            </div>
+            <p class="edu-coursework">
+              <strong>Relevant Coursework:</strong> Database Management Systems (DBMS), Operating Systems, Software Engineering, Object-Oriented Programming.
+            </p>
+          </div>
+        </div>
+
+        <!-- Certifications & Key Strengths Column -->
+        <div class="cert-column">
+          <div class="section-badge"><i class="fa-solid fa-certificate"></i> Verified Qualifications</div>
+          <h2 class="section-title">Certifications &amp; Strengths</h2>
+
+          <!-- UGC NET -->
+          <div class="cert-card glass-card gold-border">
+            <div class="cert-icon-wrapper gold">
+              <i class="fa-solid fa-scroll"></i>
+            </div>
+            <div class="cert-details">
+              <div class="cert-badge-tag">National Qualification</div>
+              <h3 class="cert-name">UGC NET Qualified (PhD Admission Only)</h3>
+              <p class="cert-issuer">University Grants Commission (UGC), Government of India</p>
+              <p class="cert-desc">Qualified in Computer Science and Applications, demonstrating rigorous mastery of algorithmic, architectural, and data foundation principles.</p>
+            </div>
+          </div>
+
+          <!-- Oracle Cloud OCI -->
+          <div class="cert-card glass-card">
+            <div class="cert-icon-wrapper red">
+              <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div class="cert-details">
+              <div class="cert-badge-tag">Cloud &amp; Data Foundation</div>
+              <h3 class="cert-name">Oracle Cloud Infrastructure (OCI) 2024</h3>
+              <p class="cert-issuer">Data Foundations Associate | Oracle, 2024</p>
+              <p class="cert-desc">Certified proficiency in core cloud data architectures, managed databases, autonomous data warehousing, and cloud data integration.</p>
+            </div>
+          </div>
+
+          <!-- Key Strengths -->
+          <div class="strengths-wrapper glass-card">
+            <h4 class="strengths-title"><i class="fa-solid fa-star"></i> Core Strengths</h4>
+            
+            <div class="strength-item">
+              <i class="fa-solid fa-brain"></i>
+              <div>
+                <strong>Analytical Thinking:</strong> Translates ambiguous business requirements into high-performing data models, optimized SQL queries, and actionable visual reports for leadership.
+              </div>
+            </div>
+
+            <div class="strength-item">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <strong>Problem Solving:</strong> Systematically identifies data anomalies in ETL pipelines, applying cleansing, validation rules, and surrogate key consistency.
+              </div>
+            </div>
+
+            <div class="strength-item">
+              <i class="fa-solid fa-comments"></i>
+              <div>
+                <strong>Communication &amp; Storytelling:</strong> Presents complex data findings to both technical stakeholders and non-technical business partners through structured documentation and intuitive dashboards.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Get In Touch Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-badge"><i class="fa-solid fa-envelope"></i> Let's Connect</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">
+        I am currently seeking an entry-level <strong>Data Analyst</strong> or <strong>Business Intelligence</strong> role. Reach out for opportunities, collaborations, or a chat about data warehousing!
+      </p>
+
+      <div class="contact-grid">
+        <!-- Contact Info Cards -->
+        <div class="contact-info-col">
+          <div class="contact-card glass-card" onclick="copyContact('gauravbhatt0401@gmail.com', 'Email copied to clipboard!')">
+            <div class="contact-icon email"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-text">
+              <span class="contact-label">Email Address</span>
+              <span class="contact-val">gauravbhatt0401@gmail.com</span>
+            </div>
+            <button class="copy-btn" title="Copy Email"><i class="fa-regular fa-copy"></i></button>
+          </div>
+
+          <div class="contact-card glass-card" onclick="copyContact('+917017501776', 'Phone number copied to clipboard!')">
+            <div class="contact-icon phone"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-text">
+              <span class="contact-label">Phone &amp; WhatsApp</span>
+              <span class="contact-val">+91-7017501776</span>
+            </div>
+            <button class="copy-btn" title="Copy Phone"><i class="fa-regular fa-copy"></i></button>
+          </div>
+
+          <a href="https://www.linkedin.com/in/gaurav-bhatt21" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+            <div class="contact-icon linkedin"><i class="fa-brands fa-linkedin"></i></div>
+            <div class="contact-text">
+              <span class="contact-label">LinkedIn Profile</span>
+              <span class="contact-val">linkedin.com/in/gaurav-bhatt21</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square external-link-icon"></i>
+          </a>
+
+          <div class="contact-card glass-card">
+            <div class="contact-icon location"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-text">
+              <span class="contact-label">Location</span>
+              <span class="contact-val">Dehradun, Uttarakhand, India</span>
+            </div>
+            <span class="status-pill">Willing to Relocate / Remote</span>
+          </div>
+        </div>
+
+        <!-- Direct Message Form -->
+        <div class="contact-form-col glass-card">
+          <h3 class="form-title">Send Gaurav a Message</h3>
+          <p class="form-desc">Fill out the form below or write directly to my email inbox.</p>
+
+          <form id="contactForm" action="https://formsubmit.co/gauravbhatt0401@gmail.com" method="POST" onsubmit="handleFormSubmit(event)">
+            <!-- FormSubmit Configuration for direct inbox delivery -->
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-group">
+              <label for="senderName">Your Name *</label>
+              <input type="text" id="senderName" name="name" required placeholder="e.g. John Doe / Hiring Manager" />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Your Email *</label>
+              <input type="email" id="senderEmail" name="email" required placeholder="e.g. recruiter@company.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="msgSubject">Subject</label>
+              <input type="text" id="msgSubject" name="_subject" placeholder="Data Analyst Opportunity / Project Inquiry" />
+            </div>
+
+            <div class="form-group">
+              <label for="msgBody">Message *</label>
+              <textarea id="msgBody" name="message" rows="4" required placeholder="Hi Gaurav, I came across your portfolio and would like to discuss..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+              <span id="btnText"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</span>
+              <span id="btnLoading" style="display:none;"><i class="fa-solid fa-circle-notch fa-spin"></i> Sending to Gaurav's Inbox...</span>
+            </button>
+
+            <p class="form-secure-note">
+              <i class="fa-solid fa-shield-halved"></i> Messages are forwarded directly to <strong>gauravbhatt0401@gmail.com</strong>
+            </p>
+          </form>
+          <div id="formFeedback" class="form-feedback hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <a href="#hero" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>GB<span class="logo-accent">.Data</span><span class="logo-bracket">/&gt;</span>
+        </a>
+        <p class="footer-tagline">Architecting scalable data warehouses, intelligent pipelines, and executive BI dashboards.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#bi-dashboard">Live BI Demo</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/gaurav-bhatt21" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:gauravbhatt0401@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="tel:+917017501776" title="Phone"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container bottom-row">
+        <span>&copy; 2026 Gaurav Bhatt. All rights reserved.</span>
+        <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          Back to Top <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
