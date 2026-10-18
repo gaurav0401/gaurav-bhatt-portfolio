@@ -154,6 +154,36 @@
       margin-left: 0.3rem;
     }
 
+    @media (max-width: 640px) {
+      body {
+        padding: 0.75rem 0.5rem;
+      }
+      .print-bar {
+        padding: 0.6rem 0.85rem;
+        margin-bottom: 0.75rem;
+      }
+      .resume-page {
+        padding: 1.5rem 1.15rem;
+      }
+      .name {
+        font-size: 1.65rem;
+      }
+      .contact-info {
+        font-size: 0.85rem;
+        gap: 0.4rem;
+      }
+      .job-header, .proj-header, .edu-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+      }
+      .sub-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+      }
+    }
+
     @media print {
       body {
         background: transparent;

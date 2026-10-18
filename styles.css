@@ -432,8 +432,14 @@ code, pre {
   border: none;
   cursor: pointer;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
-  padding: 0.5rem;
+  padding: 0.4rem;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  z-index: 1001;
 }
 
 .mobile-toggle span {
@@ -441,7 +447,21 @@ code, pre {
   height: 2px;
   background: var(--text-bright);
   border-radius: 2px;
-  transition: all var(--transition-fast);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.mobile-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ==========================================================
@@ -1950,7 +1970,7 @@ code, pre {
   }
 
   .hero-visual {
-    max-width: 650px;
+    max-width: 100%;
   }
 
   .bi-kpi-grid {
@@ -1979,21 +1999,66 @@ code, pre {
 }
 
 @media (max-width: 768px) {
+  /* General Spacing & Typography */
+  .section {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 2.25rem;
+  }
+
+  /* Mobile Navigation Drawer */
   .nav-links {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
-    background: var(--bg-body);
+    background: var(--bg-card-solid);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
     flex-direction: column;
-    padding: 1.5rem;
-    gap: 1rem;
+    padding: 1.25rem;
+    gap: 0.5rem;
+    align-items: stretch;
   }
 
   .nav-links.open {
     display: flex;
+    animation: mobileNavSlide 0.25s ease forwards;
+  }
+
+  @keyframes mobileNavSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-link {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+  }
+
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
   }
 
   .mobile-toggle {
@@ -2004,37 +2069,284 @@ code, pre {
     display: none;
   }
 
+  /* Hero Section */
+  .hero-section {
+    padding-top: 5.8rem;
+    padding-bottom: 3rem;
+  }
+
   .hero-title {
-    font-size: 2.5rem;
+    font-size: clamp(2.1rem, 7vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  .hero-typing-wrapper {
+    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+    min-height: 2.6rem;
+    flex-wrap: wrap;
+    line-height: 1.4;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .hero-meta-grid {
+    gap: 0.65rem;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 calc(50% - 0.6rem);
+    font-size: 0.88rem;
+    padding: 0.65rem 0.95rem;
+    justify-content: center;
   }
 
   .quick-stats-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .stat-number {
+    font-size: 1.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  .terminal-body {
+    padding: 1rem 0.85rem;
+    font-size: 0.75rem;
+    max-height: 300px;
+  }
+
+  .pipeline-flow-pill {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: center;
+    font-size: 0.7rem;
+  }
+
+  /* Interactive Live BI Dashboard */
+  .bi-dashboard-container {
+    padding: 1.15rem;
   }
 
   .bi-toolbar {
     flex-direction: column;
     align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .bi-page-tabs {
-    flex-wrap: wrap;
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.25rem;
+  }
+
+  .bi-page-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bi-tab {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    flex: 1 0 auto;
+    justify-content: center;
   }
 
   .bi-controls {
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.5rem;
+    width: 100%;
+    align-items: center;
+  }
+
+  .bi-filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .bi-filter-group select {
+    width: 100%;
+    font-size: 0.8rem;
+    padding: 0.45rem 0.6rem;
   }
 
   .bi-kpi-grid {
     grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
   }
 
+  .kpi-card {
+    padding: 0.95rem;
+  }
+
+  .kpi-value {
+    font-size: 1.55rem;
+  }
+
+  .bi-charts-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .bi-chart-card {
+    padding: 1rem;
+  }
+
+  .chart-header {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .chart-wrapper {
+    height: 235px;
+  }
+
+  .bi-architecture-callout {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    padding: 0.9rem;
+  }
+
+  /* About Section */
+  .main-bio {
+    padding: 1.35rem;
+  }
+
+  .bio-header {
+    gap: 1rem;
+  }
+
+  .avatar-box {
+    width: 58px;
+    height: 58px;
+    font-size: 1.45rem;
+  }
+
+  .bio-name {
+    font-size: 1.35rem;
+  }
+
+  .bio-body p {
+    font-size: 0.92rem;
+  }
+
+  .pillar-card {
+    padding: 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .pillar-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .pillar-content h4 {
+    font-size: 1rem;
+  }
+
+  .pillar-content p {
+    font-size: 0.85rem;
+  }
+
+  /* Skills Section */
+  .skill-category {
+    padding: 1.25rem;
+  }
+
+  .category-header {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  .skill-chip {
+    font-size: 0.82rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  /* Projects Section */
   .project-card {
-    padding: 1.5rem;
+    padding: 1.35rem;
+  }
+
+  .project-title {
+    font-size: 1.35rem;
+  }
+
+  .project-summary {
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .highlight-item {
+    font-size: 0.86rem;
+    gap: 0.55rem;
+  }
+
+  .code-preview-tabs .tab-buttons {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+
+  .code-preview-tabs .tab-buttons::-webkit-scrollbar {
+    display: none;
+  }
+
+  .code-tab-btn {
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .code-tab-content {
+    padding: 0.85rem;
+    font-size: 0.75rem;
   }
 
   .schema-visual-box {
     flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0;
   }
 
   .schema-line {
@@ -2052,5 +2364,221 @@ code, pre {
   .ai-flow {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .ai-flow > i {
+    transform: rotate(90deg);
+    margin: 0.2rem auto;
+  }
+
+  .project-footer-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .project-footer-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Experience / Timeline */
+  .timeline {
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-marker {
+    left: -1.75rem;
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+    top: 1.25rem;
+  }
+
+  .timeline-content {
+    padding: 1.25rem;
+  }
+
+  .exp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .exp-role {
+    font-size: 1.25rem;
+  }
+
+  .exp-company {
+    font-size: 0.95rem;
+  }
+
+  .exp-meta {
+    align-items: flex-start;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    gap: 0.55rem;
+  }
+
+  /* Education & Certifications */
+  .edu-card, .cert-card {
+    padding: 1.25rem;
+  }
+
+  .edu-degree, .cert-name {
+    font-size: 1.15rem;
+  }
+
+  .cert-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+
+  .strengths-wrapper {
+    padding: 1.25rem;
+  }
+
+  .strength-item {
+    font-size: 0.85rem;
+  }
+
+  /* Contact Section */
+  .contact-card {
+    padding: 0.95rem 1.15rem;
+    gap: 0.9rem;
+  }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .contact-val {
+    font-size: 0.88rem;
+  }
+
+  .contact-form-col {
+    padding: 1.35rem;
+  }
+
+  .form-title {
+    font-size: 1.35rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 0 1.5rem;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 1.75rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .bottom-row {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  /* Toast Notification on Mobile */
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-cta-group .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .quick-stats-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .stat-card {
+    padding: 0.65rem 0.35rem;
+  }
+
+  .stat-number {
+    font-size: 1.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  .bi-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .bi-controls .btn-xs {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bi-page-tabs .bi-tab {
+    font-size: 0.75rem;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .chart-wrapper {
+    height: 210px;
+  }
+
+  .bio-header {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .contact-card {
+    padding: 0.8rem 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .contact-val {
+    font-size: 0.8rem;
+  }
+
+  .cert-card {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
