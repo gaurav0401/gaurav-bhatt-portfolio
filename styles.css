@@ -1470,6 +1470,30 @@ code, pre {
   margin-bottom: 1.25rem;
 }
 
+.exp-project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-bright);
+}
+
+.exp-project-bar i {
+  color: var(--primary);
+}
+
+.exp-project-stack {
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+}
+
 .exp-bullets {
   list-style: none;
   display: flex;
