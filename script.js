@@ -466,9 +466,13 @@ async function handleFormSubmit(e) {
   const btnLoading = document.getElementById('btnLoading');
   const feedback = document.getElementById('formFeedback');
 
-  const name = document.getElementById('senderName')?.value || 'Prospective Employer';
-  const email = document.getElementById('senderEmail')?.value || '';
-  const subject = document.getElementById('msgSubject')?.value || 'New Opportunity / Contact Inquiry';
+  const name = document.getElementById('senderName')?.value.trim() || 'Prospective Employer';
+  const inquiryType = document.getElementById('inquiryType')?.value || 'Portfolio Inquiry';
+  const subject = document.getElementById('msgSubject')?.value.trim();
+  const formattedSubject = `[Portfolio · ${inquiryType}] ${subject || 'New Inquiry'} — ${name}`;
+
+  const hiddenSubject = document.getElementById('hiddenSubject');
+  if (hiddenSubject) hiddenSubject.value = formattedSubject;
 
   // When running locally from file:/// protocol, browsers block AJAX fetch due to local CORS restrictions.
   // Allow native HTML form POST to proceed directly to FormSubmit!
@@ -489,7 +493,7 @@ async function handleFormSubmit(e) {
 
   try {
     const formData = new FormData(form);
-    formData.append('_subject', subject ? `[Portfolio Message] ${subject}` : `[Portfolio Message] New inquiry from ${name}`);
+    formData.set('_subject', formattedSubject);
 
     const response = await fetch('https://formsubmit.co/ajax/gauravbhatt0401@gmail.com', {
       method: 'POST',
